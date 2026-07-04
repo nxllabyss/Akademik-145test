@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>Bilim Sinovi — Test Markazi</title>
+<style>
+  :root{
+    --bg: #ffffff;
+    --card: #fbfbfc;
+    --card-hover: #f5f5f8;
+    --border: #e8e8ee;
+    --border-soft: #eeeef2;
+    --ink: #17171c;
+    --ink-soft: #55555f;
+    --muted: #8b8b96;
+    --accent: #5b5fef;
+    --accent-soft: #eef0ff;
+    --accent-dark: #4245c4;
+    --good: #1fa971;
+    --good-soft: #e8f8f1;
+    --bad: #e5484d;
+    --bad-soft: #fdecec;
+    --gold: #b8912f;
+    --shadow-sm: 0 1px 2px rgba(20,20,30,0.04), 0 1px 1px rgba(20,20,30,0.03);
+    --shadow-md: 0 8px 24px rgba(20,20,30,0.06), 0 2px 6px rgba(20,20,30,0.04);
+    --shadow-lg: 0 20px 50px rgba(20,20,30,0.10), 0 6px 16px rgba(20,20,30,0.06);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  .app{
+    max-width:920px;
+    margin:0 auto;
+    padding:32px 20px 60px;
+    min-height:100vh;
+  }
+
+  /* ---------- Header ---------- */
+  .top-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:36px;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .brand-mark{
+    font-family:var(--serif);
+    font-size:26px;
+    letter-spacing:0.01em;
+    color:var(--ink);
+    font-style:italic;
+  }
+  .brand-sub{
+    font-size:12.5px;
+    color:var(--muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Screens ---------- */
+  .screen{ display:none; animation: fadeUp .5s ease; }
+  .screen.active{ display:block; }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+  }
+  @keyframes popIn{
+    0%{ transform:scale(0.85); opacity:0; }
+    100%{ transform:scale(1); opacity:1; }
+  }
+  @keyframes shakeX{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-6px); }
+    75%{ transform:translateX(6px); }
+  }
+
+  /* ---------- Home / Categories ---------- */
+  .hero{
+    text-align:center;
+    margin-bottom:44px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(30px,5vw,44px);
+    margin:0 0 12px;
+    color:var(--ink);
+    letter-spacing:0.005em;
+  }
+  .hero p{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    max-width:480px;
+    margin:0 auto;
+    line-height:1.6;
+  }
+
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  @media (max-width:760px){
+    .cat-grid{ grid-template-columns:1fr; }
+  }
+
+  .cat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:30px 24px 26px;
+    text-align:left;
+    cursor:pointer;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cat-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-lg);
+    border-color:#dcdce6;
+  }
+  .cat-card:active{ transform:translateY(-2px) scale(.995); }
+
+  .cat-glyph{
+    width:46px;height:46px;
+    border-radius:14px;
+    background:var(--accent-soft);
+    color:var(--accent-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);
+    font-size:22px;
+    font-style:italic;
+  }
+  .cat-card h3{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:20px;
+    margin:0;
+    line-height:1.25;
+    color:var(--ink);
+  }
+  .cat-card p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.55;
+    margin:0;
+    flex-grow:1;
+  }
+  .cat-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:6px;
+    padding-top:14px;
+    border-top:1px dashed var(--border-soft);
+  }
+  .cat-count{
+    font-size:12.5px;
+    color:var(--muted);
+    font-weight:600;
+    letter-spacing:0.03em;
+  }
+  .cat-cta{
+    font-size:13px;
+    font-weight:600;
+    color:var(--accent-dark);
+    display:flex;align-items:center;gap:4px;
+  }
+  .cat-cta svg{ width:14px;height:14px; transition:transform .25s ease; }
+  .cat-card:hover .cat-cta svg{ transform:translateX(3px); }
+
+  .resume-banner{
+    margin-top:26px;
+    background:var(--accent-soft);
+    border:1px solid #dfe1ff;
+    border-radius:var(--radius-md);
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    animation: fadeUp .4s ease;
+  }
+  .resume-banner span{ font-size:14px; color:var(--accent-dark); font-weight:500; }
+  .resume-actions{ display:flex; gap:10px; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:var(--sans);
+    font-size:14.5px;
+    font-weight:600;
+    padding:12px 22px;
+    border-radius:14px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .25s ease, background .2s ease, opacity .2s ease;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    white-space:nowrap;
+    user-select:none;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn:disabled{ opacity:0.4; cursor:not-allowed; transform:none; }
+
+  .btn-primary{
+    background:var(--ink);
+    color:#fff;
+    box-shadow:0 6px 16px rgba(20,20,30,0.15);
+  }
+  .btn-primary:hover:not(:disabled){ background:#000; box-shadow:0 8px 20px rgba(20,20,30,0.22); }
+
+  .btn-ghost{
+    background:#fff;
+    color:var(--ink);
+    border:1px solid var(--border);
+  }
+  .btn-ghost:hover:not(:disabled){ background:var(--card-hover); border-color:#d8d8e0; }
+
+  .btn-accent{
+    background:var(--accent);
+    color:#fff;
+    box-shadow:0 6px 16px rgba(91,95,239,0.28);
+  }
+  .btn-accent:hover:not(:disabled){ background:var(--accent-dark); }
+
+  .btn-danger-outline{
+    background:#fff;
+    color:var(--bad);
+    border:1px solid #f3c9ca;
+  }
+  .btn-danger-outline:hover:not(:disabled){ background:var(--bad-soft); }
+
+  .btn-sm{ padding:9px 16px; font-size:13px; border-radius:11px; }
+  .btn-block{ width:100%; }
+
+  /* ---------- Quiz Screen ---------- */
+  .quiz-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .quiz-cat-label{
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .quiz-progress-label{
+    font-size:14px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .quiz-exit{
+    font-size:13px;
+    color:var(--muted);
+    cursor:pointer;
+    border:none;
+    background:none;
+    text-decoration:underline;
+    text-decoration-color:var(--border);
+    padding:6px 0;
+  }
+  .quiz-exit:hover{ color:var(--ink); }
+
+  .progress-track{
+    width:100%;
+    height:8px;
+    background:var(--border-soft);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:30px;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--accent),var(--accent-dark));
+    border-radius:20px;
+    transition:width .5s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .q-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:34px 30px;
+    box-shadow:var(--shadow-md);
+    margin-bottom:22px;
+  }
+  @media (max-width:600px){
+    .q-card{ padding:24px 18px; }
+  }
+
+  .q-number-tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    color:var(--muted);
+    background:#fff;
+    border:1px solid var(--border);
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:16px;
+  }
+
+  .q-text{
+    font-family:var(--serif);
+    font-size:clamp(18px,2.6vw,22px);
+    font-weight:500;
+    line-height:1.5;
+    color:var(--ink);
+    margin:0 0 26px;
+  }
+
+  .opt-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 18px;
+    border-radius:16px;
+    border:1.5px solid var(--border);
+    background:#fff;
+    cursor:pointer;
+    text-align:left;
+    font-size:15px;
+    color:var(--ink);
+    transition:border-color .2s ease, background .2s ease, transform .15s ease, box-shadow .2s ease;
+    line-height:1.45;
+  }
+  .opt:hover:not(.disabled){
+    border-color:#c9caea;
+    background:var(--accent-soft);
+    transform:translateX(2px);
+  }
+  .opt:active:not(.disabled){ transform:scale(0.99); }
+  .opt.disabled{ cursor:default; }
+
+  .opt-letter{
+    flex:0 0 30px;
+    width:30px;height:30px;
+    border-radius:50%;
+    background:var(--border-soft);
+    color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+    font-size:13px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .opt-text{ flex:1; }
+  .opt-icon{ flex:0 0 20px; font-size:16px; opacity:0; transform:scale(0.5); transition:all .3s ease; }
+
+  .opt.correct{
+    border-color:var(--good);
+    background:var(--good-soft);
+    animation: popIn .3s ease;
+  }
+  .opt.correct .opt-letter{ background:var(--good); color:#fff; }
+  .opt.correct .opt-icon{ opacity:1; transform:scale(1); color:var(--good); }
+
+  .opt.incorrect{
+    border-color:var(--bad);
+    background:var(--bad-soft);
+    animation: shakeX .35s ease;
+  }
+  .opt.incorrect .opt-letter{ background:var(--bad); color:#fff; }
+  .opt.incorrect .opt-icon{ opacity:1; transform:scale(1); color:var(--bad); }
+
+  .feedback-msg{
+    margin-top:18px;
+    padding:12px 16px;
+    border-radius:14px;
+    font-size:14px;
+    font-weight:600;
+    display:none;
+    align-items:center;
+    gap:8px;
+    animation: fadeUp .35s ease;
+  }
+  .feedback-msg.show{ display:flex; }
+  .feedback-msg.good{ background:var(--good-soft); color:var(--good); }
+  .feedback-msg.bad{ background:var(--bad-soft); color:var(--bad); }
+
+  .quiz-toolbar{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:16px;
+  }
+
+  .quiz-nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .quiz-nav-right{ display:flex; gap:10px; }
+
+  /* ---------- Results ---------- */
+  .results-hero{
+    text-align:center;
+    padding:36px 20px 30px;
+  }
+  .grade-badge{
+    width:112px;height:112px;
+    border-radius:50%;
+    margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);
+    font-size:40px;
+    font-weight:700;
+    font-style:italic;
+    background:var(--accent-soft);
+    color:var(--accent-dark);
+    border:2px solid #dfe1ff;
+    animation: popIn .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .results-hero h2{
+    font-family:var(--serif);
+    font-size:28px;
+    margin:4px 0 6px;
+  }
+  .results-hero p{ color:var(--ink-soft); font-size:14.5px; margin:0; }
+
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin:28px 0 30px;
+  }
+  @media (max-width:640px){
+    .stat-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  .stat-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    padding:18px 14px;
+    text-align:center;
+  }
+  .stat-box .num{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:600;
+    display:block;
+    margin-bottom:2px;
+  }
+  .stat-box .lbl{
+    font-size:11.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .stat-box.good .num{ color:var(--good); }
+  .stat-box.bad .num{ color:var(--bad); }
+
+  .results-actions{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:38px;
+  }
+
+  .review-section h3{
+    font-family:var(--serif);
+    font-size:19px;
+    margin:0 0 16px;
+  }
+  .review-item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .review-q{
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink);
+    margin:0 0 12px;
+    line-height:1.5;
+  }
+  .review-row{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    font-size:13.5px;
+    line-height:1.5;
+    margin-bottom:6px;
+  }
+  .review-row .tag{
+    flex:0 0 auto;
+    font-weight:700;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:2px 8px;
+    border-radius:8px;
+    margin-top:1px;
+  }
+  .review-row.wrong .tag{ background:var(--bad-soft); color:var(--bad); }
+  .review-row.right .tag{ background:var(--good-soft); color:var(--good); }
+  .no-mistakes{
+    text-align:center;
+    padding:30px;
+    color:var(--ink-soft);
+    font-size:14.5px;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(20,20,25,0.35);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+    animation: fadeIn .2s ease;
+    backdrop-filter: blur(3px);
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-box{
+    background:#fff;
+    border-radius:var(--radius-lg);
+    padding:30px 28px;
+    max-width:380px;
+    width:100%;
+    box-shadow:var(--shadow-lg);
+    animation: popIn .3s cubic-bezier(.2,.8,.2,1);
+    text-align:center;
+  }
+  .modal-box h4{
+    font-family:var(--serif);
+    font-size:20px;
+    margin:0 0 10px;
+  }
+  .modal-box p{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0 0 22px;
+    line-height:1.55;
+  }
+  .modal-actions{ display:flex; gap:10px; justify-content:center; }
+
+  .toast{
+    position:fixed;
+    bottom:26px;
+    left:50%;
+    transform:translateX(-50%) translateY(10px);
+    background:var(--ink);
+    color:#fff;
+    padding:12px 22px;
+    border-radius:30px;
+    font-size:13.5px;
+    font-weight:500;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+    z-index:200;
+    box-shadow:var(--shadow-lg);
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  ::selection{ background:var(--accent-soft); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="top-nav">
+    <div class="brand">
+      <span class="brand-mark">Bilim</span>
+      <span class="brand-sub">Test Markazi</span>
+    </div>
+  </div>
+
+  <!-- ===================== HOME SCREEN ===================== -->
+  <section id="screen-home" class="screen active">
+    <div class="hero">
+      <h1>Qaysi yoʻnalishni sinaymiz?</h1>
+      <p>145 savoldan iborat toʻliq bazadan uchta yoʻnalish tanlab, bilimingizni sinab koʻring.</p>
+    </div>
+
+    <div class="cat-grid" id="cat-grid"></div>
+
+    <div id="resume-banner" class="resume-banner" style="display:none;">
+      <span id="resume-text">Tugallanmagan test topildi.</span>
+      <div class="resume-actions">
+        <button class="btn btn-ghost btn-sm" id="resume-dismiss">Bekor qilish</button>
+        <button class="btn btn-accent btn-sm" id="resume-continue">Davom ettirish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ SCREEN ===================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-cat-label" id="quiz-cat-label">Kategoriya</div>
+        <div class="quiz-progress-label" id="quiz-progress-label">1 / 49</div>
+      </div>
+      <button class="quiz-exit" id="quiz-exit-btn">Kategoriyalarga qaytish</button>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="quiz-toolbar">
+      <button class="btn btn-ghost btn-sm" id="shuffle-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+        Javoblarni aralashtirish
+      </button>
+    </div>
+
+    <div class="q-card">
+      <div class="q-number-tag" id="q-number-tag">Savol 1</div>
+      <p class="q-text" id="q-text">Savol matni</p>
+      <div class="opt-list" id="opt-list"></div>
+      <div class="feedback-msg" id="feedback-msg"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="prev-btn">← Oldingi</button>
+      <div class="quiz-nav-right">
+        <button class="btn btn-danger-outline" id="finish-btn">Testni yakunlash</button>
+        <button class="btn btn-primary" id="next-btn">Keyingi →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <section id="screen-results" class="screen">
+    <div class="results-hero">
+      <div class="grade-badge" id="grade-badge">A</div>
+      <h2 id="results-cat-name">Kategoriya nomi</h2>
+      <p id="results-sub">Test yakunlandi</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><span class="num" id="stat-total">0</span><span class="lbl">Jami savol</span></div>
+      <div class="stat-box good"><span class="num" id="stat-correct">0</span><span class="lbl">Toʻgʻri</span></div>
+      <div class="stat-box bad"><span class="num" id="stat-incorrect">0</span><span class="lbl">Notoʻgʻri</span></div>
+      <div class="stat-box"><span class="num" id="stat-time">0:00</span><span class="lbl">Vaqt</span></div>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn btn-ghost" id="back-cats-btn">Kategoriyalarga qaytish</button>
+      <button class="btn btn-primary" id="restart-btn">Testni qayta boshlash</button>
+    </div>
+
+    <div class="review-section">
+      <h3>Xatolar tahlili</h3>
+      <div id="review-list"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== CONFIRM MODAL ===================== -->
+<div class="modal-overlay" id="confirm-overlay">
+  <div class="modal-box">
+    <h4>Testni yakunlaysizmi?</h4>
+    <p>Javob berilmagan savollar notoʻgʻri hisoblanadi. Ushbu amalni ortga qaytarib bo‘lmaydi.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Bekor qilish</button>
+      <button class="btn btn-primary" id="confirm-ok">Ha, yakunlash</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= DATA ================= */
+  var QUESTIONS = [{"q": "Bayon qilish monolog turida, mantiqiy jihatdan dalillangan, teran oʻylab tuzilgan gaplardan tashkil topgan, adabiy til me’yorlariga mos boʻlgan til vositalaridan foydalaniladi. Bu qaysi uslubga xos qoida?", "opts": ["ilmiy uslub", "badiiy uslub", "publitsistik uslub", "soʻzlashuv uslubi"], "correct": 0, "cat": 0, "id": 1}, {"q": "Ilmiy uslubning maqsadi...", "opts": ["obyektlarni koʻrish yordamida toifalash qobiliyatimizni tezlashtiradi", "koʻrish uchun qabul qilinadigan ma’lumotlar", "ma’lumotlarni yigʻishtirish, ishlov berish va yetkazib berishdan iborat", "mantiqiy axborotni yetkazish, uning haqiqiy ekanligini isbotlash"], "correct": 3, "cat": 0, "id": 2}, {"q": "Keng jamoatchilikka tushunarli boʻlgan, bayon qilishda emotsional, obrazli boʻlgan uslub...", "opts": ["ilmiy-publitsistik uslub", "ilmiy uslub", "badiiy uslub", "publitsistik uslub"], "correct": 3, "cat": 0, "id": 3}, {"q": "Maxsus atamalar kam ishlatiladi, fikrlar aniq aks ettiriladi, bayon qilishda obrazlilikni ta’minlaydigan badiiy tasvir vositalaridan foydalaniladi. Bu qaysi uslubga xos qoida?", "opts": ["ilmiy-publitsistik uslub", "ilmiy uslub", "badiiy uslub", "publitsistik uslub"], "correct": 0, "cat": 0, "id": 4}, {"q": "Inson sezgi organlari orqali qabul qilinadigan barcha ma’lumotlar nima deyiladi?", "opts": ["Ilmiy axborot", "Axborot", "Yaqinlik", "Vizual axborot"], "correct": 1, "cat": 0, "id": 5}, {"q": "Yaqinlik, oʻxshashlik, masofa, chegara tushunchalari qaysi axborot uchun xos?", "opts": ["Ilmiy axborot", "Axborot", "Yaqinlik", "Vizual axborot"], "correct": 3, "cat": 0, "id": 6}, {"q": "“…bu qisqa va ishonchli ilmiy matn yordamida oʻz fikrini bayon qilish hamda asoslay olish qobiliyati.”", "opts": ["Ilmiy axborot", "Akademik yozuv", "Erkin fikr", "Vizual axborot"], "correct": 1, "cat": 0, "id": 7}, {"q": "Akademik yozuvning asosiy shakllariga nimalar kiradi?", "opts": ["Ilmiy axborot, dissertatsiya, akademik taqriz, monografiya", "Ilmiy maqola, dissertatsiya, akademik taqriz, monografiya", "Axborot, ilmiy maqola, dissertatsiya, akademik taqriz", "Vizual axborot, ilmiy maqola, dissertatsiya, axborot"], "correct": 1, "cat": 0, "id": 8}, {"q": "Ilmiy tadqiqot ishining maqsadi…", "opts": ["ilmiy bilimlarni chuqurlashtirish, haqiqat haqidagi obyektiv bilimlarni egallash", "tasniflash va umumlashtirish", "kashf etiladigan ilmiy yangiliklarni aniqlab, tavsiyalar berish", "atrof-borliq bilan kengroq tanishish, qiziqqan sohasi boʻyicha fanlarni oʻqib-oʻrganish"], "correct": 0, "cat": 0, "id": 9}, {"q": "Tabiat, inson va jamiyat haqidagi juda aniq maksimal obyektivlashtirilgan bilimni olishga qaratilgan ilmiy tadqiqot jarayoni davomida toʻplangan bilim nima deyiladi?", "opts": ["Ilmiy axborot", "Axborot", "Yaqinlik", "Vizual axborot"], "correct": 0, "cat": 0, "id": 10}, {"q": "Ilmiy bilim olish, ishlov berish va saqlashdan iborat boʻlgan ishga layoqatlilik turi…", "opts": ["Ilmiy axborot", "Axborot", "Yaqinlik", "Ilmiy faoliyat"], "correct": 3, "cat": 0, "id": 11}, {"q": "Odamzod jamiyatining oʻz-oʻzini va atrof-olamni anglashga urinishi jarayonida qoʻlga kiritgan barcha aniq, obyektiv bilimlari jamlanmasi....", "opts": ["axborot", "bilim", "fan", "ilm-fan"], "correct": 3, "cat": 0, "id": 12}, {"q": "Har qanday ma’lumotning nutq, matn, rasm, raqamli ma’lumotlar, grafikalar, jadvallar va boshqalar koʻrinishidagi shakli nima deb nomlanadi?", "opts": ["Ilmiy tezis", "Xabar", "Maqola", "Vizual axborot"], "correct": 1, "cat": 0, "id": 13}, {"q": "“…bu ba’zi bir sabablarga koʻra ishlatilmaydigan, faqat saqlanadigan narsalar va hodisalarni kuzatish natijalari.”", "opts": ["Ilmiy axborotlar", "Ma’lumotlar", "Matnlar", "Vizual axborotlar"], "correct": 1, "cat": 0, "id": 14}, {"q": "Matnli axborot bu…..", "opts": ["matematik hodisalarni ifodalovchi raqam va belgilar koʻrinishida uzatiladi", "til leksemalarini ifodalovchi belgilar koʻrinishida uzatiladi", "tasvirlar, predmetlar, chizmalar koʻrinishida uzatiladi", "tor doiradagi shaxslarga yopiq kanallar orqali uzatiladi"], "correct": 1, "cat": 0, "id": 15}, {"q": "Kommunikatsiya soʻzi qaysi tildan olingan va qanday ma’no bildiradi?", "opts": ["Rus, axborot almashish, boshqarish", "Ingliz, boshqarish, bogʻlayman", "Yunon, xabar berish, boshqarish", "Lotin, umumlashtiraman, bogʻlayman"], "correct": 3, "cat": 0, "id": 16}, {"q": "Axborotlarning aniq koʻrsatkichlar, farmoyishlar, hisobot, ma’lumot, ariza kabi koʻrinishlarda uzatilishi....", "opts": ["vertikal kommunikatsiya", "norasmiy kommunikatsiya", "gorizontal kommunikatsiya", "shaxslararo kommunikatsiya"], "correct": 0, "cat": 0, "id": 17}, {"q": "Axborotning taqdim etish shakli boʻyicha turlarini atab koʻrsating.", "opts": ["Ilmiy, matnli, sonli, chizmali", "Matnli, sonli, chizmali, ovozli", "Maxfiy, sonli, chizmali, ovozli", "Vizual, maxsus, matnli, sonli"], "correct": 1, "cat": 0, "id": 18}, {"q": "Nutq deganimiz nima?", "opts": ["Til birliklari va materialidan fikrni ifodalash maqsadida foydalanish jarayoni", "Tabiat va ijtimoiy hayotdagi barcha narsa hamda hodisalar toʻgʻrisida aniq, asoslangan, izchil ma’lumot berish", "Adabiy me’yorga qat’iy rioya qilingan murakkab gaplar", "Fan sohalariga oid shartli belgilar tizimi"], "correct": 0, "cat": 0, "id": 19}, {"q": "Ilmiy uslub janrlari:", "opts": ["maqola, gʻazal, qissa, konspekt", "referat, drama, komediya, qissa", "maqola, ocherk, she’r, hikoya", "ilmiy maqola, referat, tezis, dissertatsiya"], "correct": 3, "cat": 0, "id": 20}, {"q": "Fan sohalari boʻyicha muayyan shartli belgilar, formulalar, bayon qilish materiali qaysi uslubda ishlatiladi?", "opts": ["Ilmiy uslubda", "Publitsistik uslubda", "Rasmiy idoraviy uslubda", "Soʻzlashuv uslubida"], "correct": 0, "cat": 0, "id": 21}, {"q": "Ilmiy-ommabop uslubning belgilari qanday?", "opts": ["Adabiy me’yorga qat’iy rioya qilinadi", "Tabiat va ijtimoiy hayot haqida aniq ma’lumot beriladi", "Maxsus atamalar kam ishlatiladi, izohi beriladi, fikrlar qiziqarli tilda tushuntiriladi", "Til birliklari orqali fikr ifodalanadi"], "correct": 2, "cat": 0, "id": 22}, {"q": "Monolog qanday shakllarda qoʻllaniladi?", "opts": ["shaxsiy va rasmiy", "ichki va tashqi", "badiiy va ijodiy", "ogʻzaki va yozma"], "correct": 3, "cat": 0, "id": 23}, {"q": "Monolog deganda nimani tushunasiz?", "opts": ["Matnlarda koʻchirmalardan foydalanish", "Ijtimoiy ahamiyatga molik maqolalar", "Muayyan hududga xos til shakli", "Dramatik personajning ruhiy holatini tasvirlashning asosiy shakli"], "correct": 3, "cat": 0, "id": 24}, {"q": "Axborotning vazifasi boʻyicha turlari.", "opts": ["Matnli, sonli, chizmali, ovozli", "Ommaviy, maxsus, maxfiy, shaxsiy", "Matnli, sonli, maxfiy, ovozli", "Vizual, maxsus, maxfiy, shaxsiy"], "correct": 1, "cat": 0, "id": 25}, {"q": "Tor doiradagi shaxslarga yopiq kanallar orqali uzatiluvchi ma’lumotlar axborotning qaysi turiga kiradi?", "opts": ["Ilmiy axborot", "Maxfiy", "Maxsus", "Matnli"], "correct": 1, "cat": 0, "id": 26}, {"q": "Xalqning katta qismiga tushunarli boʻlgan tushunchalar va ma’lumotlar axborotning qaysi turiga kiradi?", "opts": ["Ilmiy axborot", "Ommaviy", "Maxsus", "Matnli"], "correct": 1, "cat": 0, "id": 27}, {"q": "Axborotlarning ahamiyati boʻyicha turlarini koʻrsating.", "opts": ["Matnli, sonli, chizmali, ovozli", "Dolzarb, ishonchli, tushunarli, foydali", "Matnli, sonli, maxfiy, ovozli", "Vizual, maxsus, maxfiy, shaxsiy"], "correct": 1, "cat": 0, "id": 28}, {"q": "Maqola qaysi uslubda yoziladi?", "opts": ["soʻzlashuv, rasmiy", "ilmiy, rasmiy", "publitsistik, ilmiy", "badiiy, ilmiy"], "correct": 2, "cat": 0, "id": 29}, {"q": "Biror mavzuni yoritishga bagʻishlangan kichik mavzuni qamrab oluvchi bir necha gaplardan iborat butunlik qanday matn turiga kiradi?", "opts": ["Ilmiy matn", "Minimal matn", "Maxsus matn", "Badiiy matn"], "correct": 1, "cat": 0, "id": 30}, {"q": "Qanday matnlarda koʻchirmalardan foydalanish, manbalarga havola qilish va sarlavha tanlashga ham jiddiy e’tibor beriladi?", "opts": ["rasmiy", "ogʻzaki", "ilmiy", "badiiy"], "correct": 2, "cat": 0, "id": 31}, {"q": "Konspektdan farqli ravishda muallifga tegishli boʻlgan matn turini aniqlang.", "opts": ["insho", "referat", "bayon", "mustaqil matn"], "correct": 1, "cat": 0, "id": 32}, {"q": "Taqriz deganimiz nima?", "opts": ["Biror ilmiy va ijodiy ishga mutaxassis tomonidan berilgan baho", "Dramatik tasvir shakli", "Ijtimoiy maqola", "Hududiy til shakli"], "correct": 0, "cat": 0, "id": 33}, {"q": "Qaysi ish turiga annotatsiya matni yozilganda xatboshilarsiz beriladi?", "opts": ["Maqola, dissertatsiya", "Maqola, tezis", "Uslubiy qoʻllanma", "Bayon, ma’ruza"], "correct": 0, "cat": 0, "id": 34}, {"q": "Badiiy uslubdagi yirik hajmli asarlarni toping?", "opts": ["Hikoya, rivoyat, roman, epopeya", "Maqol, qissa, roman, epopeya", "Hikoya, qissa, roman, epopeya", "Tezaytish, she’r, roman, epopeya"], "correct": 2, "cat": 0, "id": 35}, {"q": "Rasmiy uslubning asosiy xususiyati nima?", "opts": ["Manbalarga havola qilish", "Ruhiy holatni tasvirlash", "Shaxslar va idoralar orasidagi ijtimoiy munosabatlarni ifodalash", "Hududiy til shakli"], "correct": 2, "cat": 0, "id": 36}, {"q": "Ilmiy nutq (ma’ruzalar) ogʻzaki nutqning qaysi turiga kiradi?", "opts": ["diniy nutq", "akademik nutq", "siyosiy-ijtimoiy nutq", "ijtimoiy-maishiy nutq"], "correct": 1, "cat": 0, "id": 37}, {"q": "Makromatnning eng kichik birligi nima?", "opts": ["sitata", "havola", "perefraza", "abzats"], "correct": 3, "cat": 0, "id": 38}, {"q": "Abzatsga ta’rif bering.", "opts": ["Ma’lumot olingan manbani keltirib oʻtish", "Soʻzlar yigʻindisi", "Fikrni boshqa soʻz bilan ifodalash", "Matnning bir xat boshidan keyingi xat boshigacha boʻlgan qismi"], "correct": 3, "cat": 0, "id": 39}, {"q": "Ma’lumot olingan manbani keltirib oʻtish nima deb ataladi?", "opts": ["Sitata", "Havola", "Perefraza", "Abzats"], "correct": 1, "cat": 0, "id": 40}, {"q": "Tilning eng asosiy birligi nima?", "opts": ["fikr", "ibora", "soʻz", "gap"], "correct": 2, "cat": 0, "id": 41}, {"q": "Yozuvchi-shoirlar asarlaridagi soʻzlar yigʻindisi nima deyiladi?", "opts": ["Gap", "Asar", "Lugʻat", "Matn"], "correct": 2, "cat": 0, "id": 42}, {"q": "Siyosiy-ijtimoiy doira munosabatlariga xizmat qiluvchi uslub qaysi?", "opts": ["badiiy uslub", "ilmiy uslub", "publitsistik uslub", "rasmiy uslub"], "correct": 2, "cat": 0, "id": 43}, {"q": "Tinglovchiga noma’lum boʻlgan biror kishi, joy, hayvonot va nabotot olamiga mansub mavjudot yoki qandaydir narsa-buyum hamda voqea-hodisani batafsil tasvirlab berish qaysi matn hisoblanadi?", "opts": ["Tasviriy matnlar", "Didaktik matnlar", "Hikoya mazmunli matnlar", "Hissiy ifoda mazmunli matnlar"], "correct": 0, "cat": 0, "id": 44}, {"q": "Argumentli matn deb nimaga aytiladi?", "opts": ["Muallif yoki asar qahramoni boshidan oʻtkazgan voqeani hikoya qilishi", "Asosiy ma’noni saqlagan holda fikrni boshqa soʻzlar bilan ifodalash", "Asoslash, isbotlash, oʻzini oqlash yoki himoya maqsadida har xil vajlarni keltirish", "Voqea-hodisalarga oid fikr-mulohaza bildirish"], "correct": 2, "cat": 0, "id": 45}, {"q": "Nutqning birorta yoki ayrim turlari uchun ishlatiladigan soʻzlar qanday leksika deyiladi?", "opts": ["Uslubiy xoslangan", "Neytral leksika", "Uslubiy betaraf", "Aralash leksika"], "correct": 0, "cat": 0, "id": 46}, {"q": "Maqol, matal, aforizm, turli hayotiy voqealar, rivoyatlar, masallar qaysi matn turiga kiradi?", "opts": ["Tasviriy matnlar", "Didaktik matnlar", "Hikoya mazmunli matnlar", "Hissiy ifoda mazmunli matnlar"], "correct": 1, "cat": 0, "id": 47}, {"q": "Monologik matn turini aniqlang.", "opts": ["Intervyu, reportaj", "Ariza, diskussiya", "Maqola, insho", "Maqola, suhbat"], "correct": 2, "cat": 0, "id": 48}, {"q": "Ma’lum voqea-hodisalarga, narsa va shaxslarga oid fikr-mulohaza bildirish, ularni badiiy-tasviriy vositalar yoki dalillar bilan ta’riflash, izohlash, isbotlash, asoslash qaysi matnga xos?", "opts": ["Monologik", "Aralash", "Dialogik", "Polilogik"], "correct": 0, "cat": 0, "id": 49}, {"q": "Til birliklari va materialidan fikrni ifodalash maqsadida foydalanish jarayoni nima deb ataladi?", "opts": ["suhbat", "polilog", "nutq", "dialog"], "correct": 2, "cat": 1, "id": 50}, {"q": "Insonning ichki kechinmalarini, voqelikka munosabatini, oʻziga xos pafos bilan ifodalash maqsadida tuzilgan matnlar qaysi matn turiga kiradi?", "opts": ["Tasviriy matnlar", "Didaktik matnlar", "Hikoya mazmunli matnlar", "Hissiy ifoda mazmunli"], "correct": 3, "cat": 1, "id": 51}, {"q": "Ilhom va joʻshqinlik bilan yuklangan she’riy tilni ishlatishdan kelib chiqadigan his-tuygʻular va gʻoyalarni ifoda etadigan matnlar...", "opts": ["Tasviriy matnlar", "Didaktik matnlar", "Lirik matnlar", "Hissiy ifoda mazmunli"], "correct": 2, "cat": 1, "id": 52}, {"q": "Veb va uning imkoniyatlari uchun maxsus ishlab chiqilgan raqamli matnlar qaysi matn turiga kiradi?", "opts": ["Lirik matnlar", "Didaktik matnlar", "Gipermatnlar", "Hissiy ifoda mazmunli"], "correct": 2, "cat": 1, "id": 53}, {"q": "Faqat muayyan bir hududga xos ayrim belgilarni oʻzida namoyon qilgan til shakli nima hisoblanadi?", "opts": ["argo", "lahja", "jargon", "sheva"], "correct": 3, "cat": 1, "id": 54}, {"q": "Maqolaning asosiy qismida nimalar aks etadi?", "opts": ["Umumiydan xususiyga qarab fikrlar bildiriladi", "Mavzu asoslanishi va ilmiy istiqboli beriladi", "Asosiy fikr tezis shaklida bayon qilinadi", "Dalillar, ilmiy xabarni tasdiqlovchi faktlar"], "correct": 3, "cat": 1, "id": 55}, {"q": "Maqolaning xulosa qismida nimalar aks etadi?", "opts": ["Asosiy fikr ixcham tezis shaklida bayon qilinadi, umumlashmalar beriladi", "Dalillar va faktlar keltiriladi", "Mavzu asoslanadi", "Umumiydan xususiyga qarab fikr yuritiladi"], "correct": 0, "cat": 1, "id": 56}, {"q": "Muayyan narsani koʻrib chiqish, yondashish usuli, nuqtai nazar, belgili tartib nima deb ataladi?", "opts": ["reja", "uslub", "ilmiy sharh", "asar"], "correct": 1, "cat": 1, "id": 57}, {"q": "Insho rejasi qanday tuziladi?", "opts": ["shaxslararo va sodda", "norasmiy va rasmiy", "sodda va murakkab", "sodda va mukammal"], "correct": 2, "cat": 1, "id": 58}, {"q": "Biror ilmiy va ijodiy ishga oʻzga mutaxassis tomonidan ishning yutuq va kamchiliklari yoritilgan matn turi qanday nomlanadi?", "opts": ["fikrnoma", "bildirish", "taqriz", "tavsifnoma"], "correct": 2, "cat": 1, "id": 59}, {"q": "Harbiy vatanparvarlik nutqi ogʻzaki nutqning qaysi turiga kiradi?", "opts": ["siyosiy-ijtimoiy nutq", "ijtimoiy-maishiy nutq", "akademik nutq", "diniy nutq"], "correct": 0, "cat": 1, "id": 60}, {"q": "Akademik nutqning turini aniqlang.", "opts": ["protokol", "she’r", "ilmiy sharh", "asar"], "correct": 2, "cat": 1, "id": 61}, {"q": "Ilmiy axborot ogʻzaki nutqning qaysi turiga kiradi?", "opts": ["siyosiy-ijtimoiy nutq", "ijtimoiy-maishiy nutq", "diniy nutq", "akademik nutq"], "correct": 3, "cat": 1, "id": 62}, {"q": "Publitsistik uslubning yozma turiga nimalar kiradi?", "opts": ["publitsistik maqola, feleton, murojaatnoma", "xatlar, ilmiy maqola, buyruq", "ilmiy-ommabop maqola, reportaj", "murojaatnoma, ilmiy maqola, buyruq"], "correct": 0, "cat": 1, "id": 63}, {"q": "Asl manbadan olingan ma’lumotlarni qayta ishlash natijasida yaratilgan matnning maxsus turi, ya’ni ma’lum ma’lumotlarning qisqartirilgan yozuvi nima deb nomlanadi?", "opts": ["Konspekt", "Reja", "Ilmiy sharh", "Parafraza"], "correct": 0, "cat": 1, "id": 64}, {"q": "Publitsistik uslubning qanday janrlari mavjud?", "opts": ["maqola, intervyu, reportaj", "esse, hikoya, roman", "ilmiy maqola, tezis, konspekt", "lavha, dialog, monolog"], "correct": 0, "cat": 1, "id": 65}, {"q": "Ilmiy uslubga xos terminlarni aniqlang.", "opts": ["Fan, dastur, kitob", "Siyosat, ixtiro, mavzu", "Maqola, musiqa, sport", "Kvant, teorema, molekula"], "correct": 3, "cat": 1, "id": 66}, {"q": "Badiiy uslub janrlari qaysilar?", "opts": ["Roman, hikoya, she’r, gʻazal, tragediya", "Hikoya, roman, ilmiy maqola", "Gʻazal, qissa, referat, taqriz", "Maqola, ocherk, konspekt, doklad"], "correct": 0, "cat": 1, "id": 67}, {"q": "Matnning asosiy qoidalarini dalil, tushuntirish, illyustratsiyalar shaklida konkretlashtiruvchi ma’lumotlar qaysi konspekt turiga kiradi?", "opts": ["Ijodiy konspekt", "Tematik konspekt", "Qisqacha konspekt", "Rejali konspekt"], "correct": 2, "cat": 1, "id": 68}, {"q": "Jamiyatda ishlab chiqariladigan axborotlar majmuasi….", "opts": ["Vizual axborot", "Ilmiy axborot", "Iyerarxiya", "Ijtimoiy axborot"], "correct": 3, "cat": 1, "id": 69}, {"q": "Tavsiyali annotatsiya…", "opts": ["matnning tanqidiy bahosiz tavsifnomasini beradi", "matnning iste’molchilarning muayyan auditoriyasi uchun yaroqliligini tavsiflaydi va baholaydi", "keng auditoriya uchun umumiy tavsif beradi", "mavzu boʻyicha bir necha matn tavsifini beradi"], "correct": 1, "cat": 1, "id": 70}, {"q": "Oʻzaro teng huquqli munosabatlarni shakllantirish qaysi kommunikatsiya turida uchraydi?", "opts": ["shaxslararo", "norasmiy", "gorizontal", "vertikal"], "correct": 2, "cat": 1, "id": 71}, {"q": "Muayyan mavzuni oʻrganish jarayonida talabaning oʻzi tomonidan tuziladigan konspekt …..", "opts": ["Ijodiy konspekt", "Tematik konspekt", "Qisqacha konspekt", "Rejali konspekt"], "correct": 0, "cat": 1, "id": 72}, {"q": "Biror faoliyatni bajarishdagi, boshqarishdagi oʻziga xos yoʻl nima deyiladi?", "opts": ["Uslub", "Reja", "Ilmiy sharh", "Parafraza"], "correct": 0, "cat": 1, "id": 73}, {"q": "Qaysi havola turida olingan manba sahifa soʻngida keltirib oʻtiladi?", "opts": ["Garvardcha", "Vankuvercha", "Kolontitul", "Murakkab"], "correct": 2, "cat": 1, "id": 74}, {"q": "Qaysi havola ilm-fan va tibbiyot mavzulari doirasida keng tatbiq qilinadi?", "opts": ["Garvardcha", "Vankuvercha", "Kolontitul", "Murakkab"], "correct": 1, "cat": 1, "id": 75}, {"q": "Qaysi havola fan va biznesga aloqador mavzularda koʻp tatbiq qilinadi?", "opts": ["Garvardcha", "Vankuvercha", "Kolontitul", "Murakkab"], "correct": 0, "cat": 1, "id": 76}, {"q": "Ilmiy-amaliy konferensiyalar, anjumanlar va davra suhbatlarida ilmiy tadqiqotchi tomonidan qaysi ish turi amalga oshiriladi?", "opts": ["Tezis", "Ilmiy ma’ruza", "Annotatsiya", "Rezyume"], "correct": 1, "cat": 1, "id": 77}, {"q": "Mavzu asoslanishi, ilmiy nazariy jihatdan istiqboli berilishi maqolaning qaysi boʻlimida yoritiladi?", "opts": ["Annotatsiyada", "Kirishda", "Asosiy qismda", "Xulosada"], "correct": 1, "cat": 1, "id": 78}, {"q": "Maqolalar nechanchi shaxs nomidan yoziladi?", "opts": ["uchinchi", "ikkinchi", "birinchi", "shaxs nomidan yozilmaydi"], "correct": 0, "cat": 1, "id": 79}, {"q": "“Qutadgʻu bilig” kimning asari?", "opts": ["Berdaq", "A. Navoiy", "Yusuf Xos Hojib", "M. Qashgʻariy"], "correct": 2, "cat": 1, "id": 80}, {"q": "Obrazlilikning deyarli boʻlmasligi, yashirin emotsiya, bayonning obyektivligi, quruq va qat’iyligi qaysi uslubga xos?", "opts": ["badiiy uslub", "ilmiy uslub", "publitsistik uslub", "rasmiy uslub"], "correct": 1, "cat": 1, "id": 81}, {"q": "Ma’ruza qaysi uslubga xos?", "opts": ["Rasmiy uslubga", "Publitsistik uslubga", "Ilmiy uslubga", "Badiiy uslubga"], "correct": 2, "cat": 1, "id": 82}, {"q": "Qaysi annotatsiya turida mavzu boʻyicha yaqin bir necha matnlar tavsifi beriladi?", "opts": ["Guruhli", "Rejali", "Ixtisoslashgan", "Tavsiyali"], "correct": 0, "cat": 1, "id": 83}, {"q": "Qaysi annotatsiya turida matnning tor doiradagi mutaxassislar uchun tavsifi beriladi?", "opts": ["Guruhli", "Rejali", "Ixtisoslashgan", "Tavsiyali"], "correct": 2, "cat": 1, "id": 84}, {"q": "Annotatsiyani tuzishdagi asosiy xato nima?", "opts": ["matnning tanqidiy bahosiz tavsifini berish", "axborotning koʻpligi va gaplarning uzunligi", "keng auditoriyaga umumiy tavsif berish", "bir necha matn tavsifini berish"], "correct": 1, "cat": 1, "id": 85}, {"q": "Essening fransuz tilidagi tarjimasi…", "opts": ["turgʻun birikma", "tajriba", "matal", "fikr"], "correct": 1, "cat": 1, "id": 86}, {"q": "Bobur haqida yozilgan roman va uning muallifini aniqlang.", "opts": ["Odil Yoqubov “Qoʻxna dunyo”", "Pirimqul Qodirov “Yulduzli tunlar”", "Choʻlpon “Kecha va kunduz”", "Mirmuhsin “Me’mor”"], "correct": 1, "cat": 1, "id": 87}, {"q": "Erkin kompozitsiyali, uncha katta boʻlmagan nasriy asar….", "opts": ["turgʻun birikma", "tezis", "esse", "insho"], "correct": 2, "cat": 1, "id": 88}, {"q": "Uslubini aniqlang: “Ta’lim tizimini yangilash lozim.”", "opts": ["ilmiy uslub", "ommabop uslub", "badiiy uslub", "soʻzlashuv uslubi"], "correct": 1, "cat": 1, "id": 89}, {"q": "Oʻzbek adabiy tili qaysi tillar oilasiga mansub?", "opts": ["Yunon tillari", "Forsiy tillar", "Oltoy tillari", "Hind tillari"], "correct": 2, "cat": 1, "id": 90}, {"q": "Essening kirish qismi qanday yozilishi kerak?", "opts": ["turgʻun birikmali", "erkin kompozitsiyali", "jonli va aniq", "insho tarzida"], "correct": 2, "cat": 1, "id": 91}, {"q": "Essening asosiy qismida nimalar yoziladi?", "opts": ["mavzu haqida tushuncha beriladi", "asosiy qismdagi muammo yechimi tasdiqlanadi", "mavzuga mos barcha bilimlar, asosiy fikr va dalillar yoziladi", "yakuniy jumlalar beriladi"], "correct": 2, "cat": 1, "id": 92}, {"q": "“Menimcha, birinchidan, ikkinchidan, demak, biroq...” kabi kirish soʻzlar essening qaysi qismida ishlatiladi?", "opts": ["Xulosa qismida", "Kirish qismida", "Asosiy qismda", "Annotatsiyada"], "correct": 2, "cat": 1, "id": 93}, {"q": "Qaysi esse turida hodisa, vaqt va harakatga e’tibor qaratiladi?", "opts": ["Esse-taqqoslash", "Esse-tezis", "Esse-hikoya", "Esse-ta’rif"], "correct": 2, "cat": 1, "id": 94}, {"q": "Qaysi esse turida oʻxshashlik va farqlar qayd etiladi?", "opts": ["Esse-taqqoslash", "Esse-tezis", "Esse-hikoya", "Esse-ta’rif"], "correct": 0, "cat": 1, "id": 95}, {"q": "Bayon qilish erkinligi, toʻgʻri yozish qoidasiga rioya qilish va qisqalik nima hisoblanadi?", "opts": ["Essening prinsiplari", "Esse talablari", "Essening boʻlimlari", "Esse qoidalari"], "correct": 0, "cat": 1, "id": 96}, {"q": "Insho qaysi tilidan olingan va qanday ma’noni bildiradi?", "opts": ["arab, “bino qilish”, “qurish”", "ingliz, “ijodiy sinov”", "fransuz, “tajriba”", "lotincha, “oʻylash”"], "correct": 0, "cat": 1, "id": 97}, {"q": "Oʻquvchining aniq mavzu yuzasidan shaxsiy fikr-mulohazalari asosida yoziladigan ixcham ijodiy ish turi nima?", "opts": ["Esse", "Tezis", "Hikoya", "Insho"], "correct": 0, "cat": 2, "id": 98}, {"q": "Qaysi ish turiga reja tuziladi va epigraf yoziladi?", "opts": ["Esse", "Tezis", "Hikoya", "Insho"], "correct": 3, "cat": 2, "id": 99}, {"q": "Oʻquvchini faol fikrlashga oʻrgatish, oʻz mulohazalarini dalillashga yoʻnaltirish qaysi ish turiga xos?", "opts": ["Esse", "Tezis", "Hikoya", "Insho"], "correct": 3, "cat": 2, "id": 100}, {"q": "Inshodan koʻzda tutilgan maqsad nima?", "opts": ["nazariy bilimlarni oʻz fikri va dunyoqarashi bilan bogʻlab yozish", "oʻquvchining yozma nutqini rivojlantirish", "farazlar isboti va ishlanmalarni qoʻllash", "olingan bilimlarni amalda qoʻllash"], "correct": 1, "cat": 2, "id": 101}, {"q": "Essega qoʻyiladigan talablar …", "opts": ["Shaxsiy munosabat bildirish, dalillar, nazariyaga asoslanish, sitata keltirish, mantiqiylik", "Oʻquvchining nazariy bilimlarini yozishi", "Kirish, asosiy qism, xulosa", "Bayon qilish erkinligi va qisqalik"], "correct": 0, "cat": 2, "id": 102}, {"q": "Loyiha tushunchasi…", "opts": ["shaxsiy munosabat bildirish", "ijodiy mehnat", "aniq maqsadga erishish uchun kelishilgan faoliyatlar tizimi", "bayon qilish erkinligi"], "correct": 2, "cat": 2, "id": 103}, {"q": "Ijtimoiy sohada muammoni hal qilish uchun amalga oshiriladigan loyihalar nima deyiladi?", "opts": ["tashkiliy loyihalar", "oʻqitish loyihalari", "investitsiya loyihalari", "tajriba loyihalari"], "correct": 3, "cat": 2, "id": 104}, {"q": "Forum, konferensiya, seminarlar oʻtkazish bilan bogʻliq loyihalar qaysi?", "opts": ["tashkiliy loyihalar", "oʻqitish loyihalari", "investitsiya loyihalari", "tajriba loyihalari"], "correct": 0, "cat": 2, "id": 105}, {"q": "“h” tovushi “x” bilan almashtirilganda ma’nosi oʻzgaradigan soʻzlar qatori qaysi?", "opts": ["hol, had", "siyoh, had", "hol, hush", "bahor, jarroh"], "correct": 2, "cat": 2, "id": 106}, {"q": "“Ogʻziga talqon solmoq”, “oftobda qatiq yalashgan” kabi birikmalar qanday ataladi?", "opts": ["frazeologizm", "maqol", "matal", "hadis"], "correct": 0, "cat": 2, "id": 107}, {"q": "Xalqning hayotiy tajribasi asosida yuzaga kelgan birikmalar nima deyiladi?", "opts": ["turgʻun birikmalar", "maqollar", "matallar", "ertaklar"], "correct": 1, "cat": 2, "id": 108}, {"q": "Ogʻzaki nutq leksikasiga qaysi uslub kiradi?", "opts": ["Ilmiy uslub", "Publitsistik uslub", "Oddiy soʻzlashuv uslubi", "Kitobiy uslub"], "correct": 2, "cat": 2, "id": 109}, {"q": "Grafik, chizma va rasmlar referatning qaysi qismiga kiradi?", "opts": ["Xulosa", "Kirish", "Asosiy qism", "Qoʻshimchalar"], "correct": 3, "cat": 2, "id": 110}, {"q": "“Ishda tizim koʻrib chiqiladi…”, “Muallif hisoblashicha…” kabi birikmalar qaysi ish turida qoʻllaniladi?", "opts": ["Esse", "Tezis", "Referat", "Insho"], "correct": 2, "cat": 2, "id": 111}, {"q": "Jamiyat a’zolari tomonidan qabul qilingan til birliklarining qoʻllanish holati nima deyiladi?", "opts": ["ibora", "sheva", "me’yor", "qoʻshma soʻz"], "correct": 2, "cat": 2, "id": 112}, {"q": "Oʻzbekiston Respublikasining “Davlat tili haqida”gi qonuni qachon qabul qilingan?", "opts": ["1991-yil", "1993-yil", "1989-yil", "1994-yil"], "correct": 2, "cat": 2, "id": 113}, {"q": "Soʻzlovchi va yozuvchining fikrga shaxsiy munosabati nima deb ataladi?", "opts": ["uslub", "sheva", "me’yor", "ibora"], "correct": 0, "cat": 2, "id": 114}, {"q": "Ilmiy uslubning asosini nimalar tashkil etadi?", "opts": ["atama, sheva, qoida", "atama, ta’rif, jargon", "atama, ta’rif, badiiy vosita", "atama, ta’rif, qoida, qonun va shartli belgilar"], "correct": 3, "cat": 2, "id": 115}, {"q": "Bir ma’nolilik, obyektivlik va qat’iylik qaysi uslubga xos?", "opts": ["tavsifiy", "rasmiy", "ilmiy", "badiiy"], "correct": 2, "cat": 2, "id": 116}, {"q": "Metaforik soʻzlar, dialektizm va frazeologik iboralar qaysi uslubda ishlatiladi?", "opts": ["publitsistik", "rasmiy", "ilmiy", "badiiy"], "correct": 3, "cat": 2, "id": 117}, {"q": "Ikki nuqta hujjat matnida qachon qoʻyiladi?", "opts": ["umumlashtiruvchi soʻzlardan oldin", "ajratilgan gap boʻlaklari orasida", "qoʻshimcha izohda", "izohlovchi orasida"], "correct": 0, "cat": 2, "id": 118}, {"q": "Sharqda X–XIX asrlarda qaysi hujjatlar keng tarqalgan?", "opts": ["farmon, noma, bitimlar, arznomalar", "vasiqa, tilxat, ishonchnoma", "me’yornoma, bitimlar", "bildirishnoma, vasiyatnoma"], "correct": 0, "cat": 2, "id": 119}, {"q": "Arabchadan oʻlingan “sharh” soʻzining ma’nosi nima?", "opts": ["“izohlash, tushuntirish”", "“ijodiy sinov”", "“tajriba, oʻylash”", "“bino qilish”"], "correct": 0, "cat": 2, "id": 120}, {"q": "Sharh kimlar tomonidan tayyorlanadi?", "opts": ["muallif, noshir, mutaxassis, tarjimon", "shoir, noshir, mutaxassis, tarjimon", "muallif, olim, yozuvchi", "kotib, noshir, shoir"], "correct": 0, "cat": 2, "id": 121}, {"q": "Ma’lum bir mavzu boʻyicha oʻrganilgan materialni mustahkamlash va olingan bilimlarni amalda qoʻllash nima deb ataladi?", "opts": ["Esse", "Tezis", "Referat", "Kurs ishi"], "correct": 3, "cat": 2, "id": 122}, {"q": "Kurs ishining maqsad va vazifalari, dolzarbligi va tadqiqot usullari qaysi qismida beriladi?", "opts": ["Xulosa qismida", "Kirish qismida", "Asosiy qismda", "Annotatsiyada"], "correct": 1, "cat": 2, "id": 123}, {"q": "Kurs ishining qaysi boʻlimi nazariya va amaliyotdan iborat?", "opts": ["Xulosa qismida", "Kirish qismida", "Asosiy qismda", "Annotatsiyada"], "correct": 2, "cat": 2, "id": 124}, {"q": "Kurs ishining qaysi boʻlimida masalani oʻrganishning toʻliqligi va istiqbollari aks ettiriladi?", "opts": ["Xulosa qismida", "Kirish qismida", "Asosiy qismda", "Annotatsiyada"], "correct": 0, "cat": 2, "id": 125}, {"q": "Iqtisodiy loyihalarning maqsadi…", "opts": ["yangi ishlanmalarni amaliyotga joriy qilish", "mustaqil izlanish faoliyatini tashkil etish", "muammoni oʻrganish metodologiyasini aniqlash", "tashkilotlarni qayta qurish va soliq tizimini takomillashtirish"], "correct": 3, "cat": 2, "id": 126}, {"q": "Har doim yangi mahsulot ishlab chiqish bilan bogʻliq loyihalar...", "opts": ["texnik loyihalar", "oʻqitish loyihalari", "investitsiya loyihalari", "tajriba loyihalari"], "correct": 0, "cat": 2, "id": 127}, {"q": "Ish davomiyligiga koʻra 2–5 yil davom etadigan loyihalar…", "opts": ["oʻrta muddatli", "uzoq muddatli", "qisqa muddatli", "tajriba loyihalari"], "correct": 0, "cat": 2, "id": 128}, {"q": "Dizayn hujjatlari, texnologik uskunalar va xizmatlar loyihaning qaysi xususiyatiga kiradi?", "opts": ["Loyihaning elementlari", "Oʻqitish loyihalari", "Loyiha talablari", "Loyiha prinsiplari"], "correct": 0, "cat": 2, "id": 129}, {"q": "Innovatsion loyihalarning asosiy maqsadi….", "opts": ["mutlaqo yangi ishlanmalarni amaliyotga joriy qilish", "oʻquvchining mustaqil faoliyatini tashkil etish", "metodologiyani aniqlash", "tashkilotlarni qayta qurish"], "correct": 0, "cat": 2, "id": 130}, {"q": "Oʻquvchining mustaqil izlanish faoliyatini tashkil etishga qaratilgan loyiha….", "opts": ["individual loyihalar", "oʻqitish loyihalari", "investitsiya loyihalari", "tajriba loyihalari"], "correct": 0, "cat": 2, "id": 131}, {"q": "Muammo va metodologiyani aniqlash, eksperiment oʻtkazish xususiyatlari qaysi loyiha turiga tegishli?", "opts": ["tashkiliy loyihalar", "ilmiy loyihalar", "investitsiya loyihalari", "tajriba loyihalari"], "correct": 1, "cat": 2, "id": 132}, {"q": "Hikoya, tasviriy, izoh, didaktik matnlar qaysi belgisiga koʻra turlarga ajraladi?", "opts": ["Hajm belgisiga", "Shakliga", "Ifoda maqsadi va mazmuniga", "Uslubiy xususiyatiga"], "correct": 2, "cat": 2, "id": 133}, {"q": "Asoslash va isbotlashga qaratilgan argumentli matn turi nima deyiladi?", "opts": ["Buyruq mazmunli matn", "Xabar mazmunli matn", "Izoh mazmunli matn", "Didaktik matn"], "correct": 2, "cat": 2, "id": 134}, {"q": "Muallif tomonidan rejalangan fikr va muammo maqolaning qaysi qismida beriladi?", "opts": ["Xulosa", "Kirish", "Asosiy qism", "Annotatsiya"], "correct": 2, "cat": 2, "id": 135}, {"q": "Koʻrgazma, videofilm, kitob va dasturlar qaysi loyiha turida ishlanadi?", "opts": ["tashkiliy loyihalar", "oʻqitish loyihalari", "ijodiy loyihalar", "tajriba loyihalari"], "correct": 2, "cat": 2, "id": 136}, {"q": "Umumiy maqsad bilan birlashtirilgan koʻplab loyihalarni oʻz ichiga olgan dasturlar nima deyiladi?", "opts": ["Megaproektlar", "Multiproektlar", "Monoproektlar", "Pilot proektlar"], "correct": 0, "cat": 2, "id": 137}, {"q": "Multiproekt bu….", "opts": ["murakkab innovatsion natijaga qaratilgan loyihalar majmuasi", "ijodiy mehnat", "aniq maqsadga erishish tizimi", "erkin bayon qilish"], "correct": 0, "cat": 2, "id": 138}, {"q": "Kompaniya dasturlaridan tashqari amalga oshiriladigan individual loyihalar nima deyiladi?", "opts": ["Megaproektlar", "Multiproektlar", "Monoproektlar", "Pilot proektlar"], "correct": 2, "cat": 2, "id": 139}, {"q": "Tezisning ma’nosi…", "opts": ["“qoida, isbot”", "“ijodiy sinov”", "“tajriba, oʻylash”", "“bino qilish”"], "correct": 0, "cat": 2, "id": 140}, {"q": "Tezislarni tayyorlashdagi xatolarni koʻrsating.", "opts": ["bir ma’nolilik va obyektivlik", "mustaqil izlanishni tashkil eta olmaslik", "qoidalarga rioya qilmaslik", "aniq tuzilmaning yoʻqligi, haddan tashqari murakkab iboralar"], "correct": 3, "cat": 2, "id": 141}, {"q": "Isbot talab qiladigan mantiqiy xulosa nima deb ataladi?", "opts": ["Esse", "Tezis", "Referat", "Kurs ishi"], "correct": 1, "cat": 2, "id": 142}, {"q": "Diktorlar, sharhlovchilar, jurnalistlar nutqi qaysi nutq turiga kiradi?", "opts": ["Lektorlar nutqi", "Sahna nutqi", "Kundalik adabiy soʻzlashuv nutqi", "Radio va televideniye nutqi"], "correct": 3, "cat": 2, "id": 143}, {"q": "Pedagoglar, olimlar va targʻibotchilar ma’ruzalari qaysi nutq turiga kiradi?", "opts": ["Lektorlar nutqi", "Sahna nutqi", "Kundalik adabiy soʻzlashuv nutqi", "Radio va televideniye nutqi"], "correct": 0, "cat": 2, "id": 144}, {"q": "Xulosalashning maqsadi….", "opts": ["ma’noni oʻzgartirib yozish", "maqsadga erishish jarayoni", "ishning tarkibiy tuzilishini tushunish", "ma’lumot hajmini qisqartirish va ixchamlashtirish"], "correct": 3, "cat": 2, "id": 145}];
+  var CATEGORIES = [{"id": 0, "title": "Uslub va Axborot", "subtitle": "Nutq uslublari, axborot turlari va ilmiy bilish asoslari", "glyph": "§"}, {"id": 1, "title": "Nutq va Matn Turlari", "subtitle": "Matnning janrlari, nutq shakllari va ifoda vositalari", "glyph": "¶"}, {"id": 2, "title": "Ilmiy Ish va Loyihalar", "subtitle": "Esse, insho, tezis, kurs ishi va loyihalash asoslari", "glyph": "†"}];
+  var STORAGE_KEY = "bilimTestState_v1";
+
+  var GRADE_TABLE = [
+    { min: 95, grade: "A+" },
+    { min: 90, grade: "A" },
+    { min: 80, grade: "B+" },
+    { min: 70, grade: "B" },
+    { min: 60, grade: "C" },
+    { min: 50, grade: "D" },
+    { min: 0,  grade: "F" }
+  ];
+
+  function gradeFor(pct){
+    for (var i=0;i<GRADE_TABLE.length;i++){
+      if (pct >= GRADE_TABLE[i].min) return GRADE_TABLE[i].grade;
+    }
+    return "F";
+  }
+
+  function byCategory(catId){
+    var out = [];
+    for (var i=0;i<QUESTIONS.length;i++){
+      if (QUESTIONS[i].cat === catId) out.push(QUESTIONS[i]);
+    }
+    return out;
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+    }
+    return a;
+  }
+
+  function qById(id){
+    for (var i=0;i<QUESTIONS.length;i++){
+      if (QUESTIONS[i].id === id) return QUESTIONS[i];
+    }
+    return null;
+  }
+
+  /* ================= STATE ================= */
+  var state = null; // active in-progress quiz
+  var busy = false; // guards double clicks
+
+  function freshState(catId){
+    var pool = byCategory(catId);
+    var order = shuffle(pool.map(function(q){ return q.id; }));
+    var optionOrder = {};
+    order.forEach(function(id){
+      optionOrder[id] = [0,1,2,3];
+    });
+    return {
+      catId: catId,
+      order: order,
+      currentIndex: 0,
+      answers: {},          // id -> { selected, correct }
+      optionOrder: optionOrder, // id -> array of 4 original indices in display order
+      startTime: Date.now(),
+      finished: false
+    };
+  }
+
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }catch(e){ /* storage unavailable - fail silently */ }
+  }
+
+  function clearState(){
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  }
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.order || !parsed.order.length) return null;
+      return parsed;
+    }catch(e){ return null; }
+  }
+
+  /* ================= DOM HELPERS ================= */
+  var $ = function(id){ return document.getElementById(id); };
+
+  var screens = {
+    home: $("screen-home"),
+    quiz: $("screen-quiz"),
+    results: $("screen-results")
+  };
+
+  function showScreen(name){
+    Object.keys(screens).forEach(function(k){
+      screens[k].classList.toggle("active", k === name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  /* ================= HOME / CATEGORIES ================= */
+  function renderCategories(){
+    var grid = $("cat-grid");
+    grid.innerHTML = "";
+    CATEGORIES.forEach(function(cat){
+      var count = byCategory(cat.id).length;
+      var card = document.createElement("div");
+      card.className = "cat-card";
+      card.setAttribute("tabindex","0");
+      card.setAttribute("role","button");
+      card.innerHTML =
+        '<div class="cat-glyph">' + cat.glyph + '</div>' +
+        '<h3>' + cat.title + '</h3>' +
+        '<p>' + cat.subtitle + '</p>' +
+        '<div class="cat-foot">' +
+          '<span class="cat-count">' + count + ' savol</span>' +
+          '<span class="cat-cta">Testni boshlash ' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>' +
+          '</span>' +
+        '</div>';
+      card.addEventListener("click", function(){ startTest(cat.id); });
+      card.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); startTest(cat.id); }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function checkResume(){
+    var saved = loadState();
+    var banner = $("resume-banner");
+    if (saved && !saved.finished){
+      var cat = CATEGORIES[saved.catId];
+      $("resume-text").textContent =
+        "\u201c" + cat.title + "\u201d testini davom ettirasizmi? (" + (saved.currentIndex+1) + " / " + saved.order.length + ")";
+      banner.style.display = "flex";
+    } else {
+      banner.style.display = "none";
+    }
+  }
+
+  $("resume-continue").addEventListener("click", function(){
+    var saved = loadState();
+    if (saved){
+      state = saved;
+      showScreen("quiz");
+      renderQuestion();
+    }
+  });
+  $("resume-dismiss").addEventListener("click", function(){
+    clearState();
+    checkResume();
+    toast("Tugallanmagan test bekor qilindi");
+  });
+
+  /* ================= QUIZ FLOW ================= */
+  function startTest(catId){
+    state = freshState(catId);
+    saveState();
+    showScreen("quiz");
+    renderQuestion();
+  }
+
+  function currentQuestion(){
+    var id = state.order[state.currentIndex];
+    return qById(id);
+  }
+
+  function renderQuestion(){
+    var q = currentQuestion();
+    var cat = CATEGORIES[state.catId];
+    var total = state.order.length;
+    var idx = state.currentIndex;
+
+    $("quiz-cat-label").textContent = cat.title;
+    $("quiz-progress-label").textContent = (idx+1) + " / " + total;
+    $("q-number-tag").textContent = "Savol " + (idx+1);
+    $("q-text").textContent = q.q;
+
+    var pct = Math.round(((idx) / total) * 100);
+    $("progress-fill").style.width = pct + "%";
+
+    var order = state.optionOrder[q.id];
+    var answer = state.answers[q.id];
+    var answered = !!answer;
+
+    var letters = ["A","B","C","D"];
+    var optList = $("opt-list");
+    optList.innerHTML = "";
+
+    order.forEach(function(origIdx, pos){
+      var opt = document.createElement("button");
+      opt.type = "button";
+      opt.className = "opt";
+      opt.setAttribute("data-orig", origIdx);
+
+      var isCorrectOpt = (origIdx === q.correct);
+      var isSelectedOpt = answered && (origIdx === answer.selectedOrig);
+
+      if (answered){
+        opt.classList.add("disabled");
+        if (isSelectedOpt && isCorrectOpt) opt.classList.add("correct");
+        else if (isSelectedOpt && !isCorrectOpt) opt.classList.add("incorrect");
+        else if (!isSelectedOpt && isCorrectOpt) opt.classList.add("correct");
+      }
+
+      var iconHtml = "";
+      if (answered && isSelectedOpt && isCorrectOpt) iconHtml = '<span class="opt-icon">&#10003;</span>';
+      else if (answered && isSelectedOpt && !isCorrectOpt) iconHtml = '<span class="opt-icon">&#10007;</span>';
+      else if (answered && !isSelectedOpt && isCorrectOpt) iconHtml = '<span class="opt-icon">&#10003;</span>';
+      else iconHtml = '<span class="opt-icon"></span>';
+
+      opt.innerHTML =
+        '<span class="opt-letter">' + letters[pos] + '</span>' +
+        '<span class="opt-text">' + q.opts[origIdx] + '</span>' +
+        iconHtml;
+
+      if (!answered){
+        opt.addEventListener("click", function(){
+          selectAnswer(q, origIdx);
+        });
+      }
+      optList.appendChild(opt);
+    });
+
+    var fb = $("feedback-msg");
+    fb.className = "feedback-msg";
+    if (answered){
+      if (answer.correct){
+        fb.classList.add("show","good");
+        fb.innerHTML = "&#10003; Toʻgʻri!";
+      } else {
+        fb.classList.add("show","bad");
+        fb.innerHTML = "&#10007; Notoʻgʻri! Toʻgʻri javob yuqorida yashil rangda koʻrsatildi.";
+      }
+    } else {
+      fb.textContent = "";
+    }
+
+    $("shuffle-btn").disabled = answered;
+    $("prev-btn").disabled = (idx === 0);
+    $("next-btn").textContent = (idx === total-1) ? "Yakunlash →" : "Keyingi →";
+
+    busy = false;
+  }
+
+  function selectAnswer(q, origIdx){
+    if (busy) return;
+    if (state.answers[q.id]) return;
+    busy = true;
+
+    var correct = (origIdx === q.correct);
+    state.answers[q.id] = { selectedOrig: origIdx, correct: correct };
+    saveState();
+    renderQuestion();
+  }
+
+  $("shuffle-btn").addEventListener("click", function(){
+    var q = currentQuestion();
+    if (state.answers[q.id]) return;
+    state.optionOrder[q.id] = shuffle([0,1,2,3]);
+    saveState();
+    renderQuestion();
+    toast("Javob variantlari aralashtirildi");
+  });
+
+  $("prev-btn").addEventListener("click", function(){
+    if (state.currentIndex > 0){
+      state.currentIndex--;
+      saveState();
+      renderQuestion();
+    }
+  });
+
+  $("next-btn").addEventListener("click", function(){
+    if (state.currentIndex < state.order.length - 1){
+      state.currentIndex++;
+      saveState();
+      renderQuestion();
+    } else {
+      openConfirm();
+    }
+  });
+
+  $("finish-btn").addEventListener("click", openConfirm);
+  $("quiz-exit-btn").addEventListener("click", function(){
+    showScreen("home");
+    checkResume();
+  });
+
+  /* ================= CONFIRM MODAL ================= */
+  var overlay = $("confirm-overlay");
+  function openConfirm(){ overlay.classList.add("show"); }
+  function closeConfirm(){ overlay.classList.remove("show"); }
+  $("confirm-cancel").addEventListener("click", closeConfirm);
+  $("confirm-ok").addEventListener("click", function(){
+    closeConfirm();
+    finishTest();
+  });
+  overlay.addEventListener("click", function(e){
+    if (e.target === overlay) closeConfirm();
+  });
+
+  /* ================= RESULTS ================= */
+  function finishTest(){
+    state.finished = true;
+    state.endTime = Date.now();
+    saveState();
+    renderResults();
+    showScreen("results");
+  }
+
+  function formatTime(ms){
+    var totalSec = Math.max(0, Math.round(ms/1000));
+    var m = Math.floor(totalSec/60);
+    var s = totalSec%60;
+    return m + ":" + (s<10?"0":"") + s;
+  }
+
+  function renderResults(){
+    var cat = CATEGORIES[state.catId];
+    var total = state.order.length;
+    var correct = 0, incorrect = 0;
+    var mistakes = [];
+
+    state.order.forEach(function(id){
+      var q = qById(id);
+      var ans = state.answers[id];
+      if (ans && ans.correct){
+        correct++;
+      } else {
+        incorrect++;
+        mistakes.push({
+          q: q,
+          selectedOrig: ans ? ans.selectedOrig : null
+        });
+      }
+    });
+
+    var pct = total > 0 ? Math.round((correct/total)*100) : 0;
+    var grade = gradeFor(pct);
+
+    $("grade-badge").textContent = grade;
+    $("results-cat-name").textContent = cat.title;
+    $("results-sub").textContent = "Yakuniy natija: " + pct + "% (" + correct + " / " + total + " toʻgʻri)";
+
+    $("stat-total").textContent = total;
+    $("stat-correct").textContent = correct;
+    $("stat-incorrect").textContent = incorrect;
+    $("stat-time").textContent = formatTime((state.endTime||Date.now()) - state.startTime);
+
+    var reviewList = $("review-list");
+    reviewList.innerHTML = "";
+    if (mistakes.length === 0){
+      reviewList.innerHTML = '<div class="no-mistakes">Ajoyib natija! Barcha savollarga toʻgʻri javob berdingiz.</div>';
+    } else {
+      var letters = ["A","B","C","D"];
+      mistakes.forEach(function(m){
+        var item = document.createElement("div");
+        item.className = "review-item";
+        var yourAnswerHtml;
+        if (m.selectedOrig === null){
+          yourAnswerHtml = '<div class="review-row wrong"><span class="tag">Sizning javobingiz</span><span>Javob berilmagan</span></div>';
+        } else {
+          yourAnswerHtml = '<div class="review-row wrong"><span class="tag">Sizning javobingiz</span><span>' + m.q.opts[m.selectedOrig] + '</span></div>';
+        }
+        var correctHtml = '<div class="review-row right"><span class="tag">Toʻgʻri javob</span><span>' + m.q.opts[m.q.correct] + '</span></div>';
+        item.innerHTML = '<p class="review-q">' + m.q.q + '</p>' + yourAnswerHtml + correctHtml;
+        reviewList.appendChild(item);
+      });
+    }
+
+    clearState();
+  }
+
+  $("restart-btn").addEventListener("click", function(){
+    var catId = state.catId;
+    startTest(catId);
+  });
+  $("back-cats-btn").addEventListener("click", function(){
+    showScreen("home");
+    checkResume();
+  });
+
+  /* ================= INIT ================= */
+  renderCategories();
+  checkResume();
+})();
+</script>
+</body>
+</html>
